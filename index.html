@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校能圈</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft Yahei", Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+      padding-bottom: 60px;
+    }
+
+    /* 顶部导航 */
+    .header {
+      height: 44px;
+      line-height: 44px;
+      padding: 0 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid #eee;
+      background-color: #fff;
+    }
+
+    .header-back {
+      position: absolute;
+      left: 15px;
+      font-size: 16px;
+      color: #007aff;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .header-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      position: absolute;
+      right: 15px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .header-btn {
+      font-size: 14px;
+      padding: 4px 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background: #f5f5f5;
+      cursor: pointer;
+    }
+
+    /* 主内容区 */
+    .main {
+      padding: 10px;
+    }
+
+    /* 首页banner */
+    .banner {
+      background-color: #007aff;
+      color: #fff;
+      padding: 20px 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .banner-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .banner-desc {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* 功能入口网格 */
+    .func-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .func-item {
+      background-color: #fff;
+      padding: 15px 0;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+      cursor: pointer;
+    }
+
+    .func-icon {
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+
+    .func-text {
+      font-size: 12px;
+      color: #555;
+    }
+
+    /* 任务列表通用样式 */
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 15px 0 10px;
+    }
+
+    .task-list {
+      margin-bottom: 20px;
+    }
+
+    .task-item {
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+      cursor: pointer;
+    }
+
+    .task-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .task-desc {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .task-price {
+      color: #ff3b30;
+      font-weight: 600;
+      font-size: 14px;
+      margin-right: 10px;
+    }
+
+    .task-tag {
+      font-size: 12px;
+      color: #007aff;
+      background-color: #e1f0ff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      float: right;
+    }
+
+    .task-btn {
+      float: right;
+      background-color: #007aff;
+      color: #fff;
+      border: none;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* 我的页面样式 */
+    .user-card {
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #007aff;
+      color: #fff;
+      text-align: center;
+      line-height: 40px;
+      font-size: 18px;
+      margin-right: 10px;
+    }
+
+    .user-info {
+      flex: 1;
+    }
+
+    .user-name {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .user-desc {
+      font-size: 12px;
+      color: #999;
+      margin-top: 2px;
+    }
+
+    .menu-group {
+      background-color: #fff;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      overflow: hidden;
+    }
+
+    .menu-group-title {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 15px;
+      border-bottom: 1px solid #f5f5f5;
+      color: #555;
+    }
+
+    .menu-item {
+      padding: 12px 15px;
+      font-size: 14px;
+      border-bottom: 1px solid #f5f5f5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .menu-arrow {
+      font-size: 12px;
+      color: #ccc;
+    }
+
+    /* 底部导航 */
+    .tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50px;
+      background-color: #fff;
+      display: flex;
+      border-top: 1px solid #eee;
+    }
+
+    .tab-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #999;
+      cursor: pointer;
+    }
+
+    .tab-icon {
+      font-size: 20px;
+      margin-bottom: 2px;
+    }
+
+    .tab-item.active {
+      color: #007aff;
+    }
+
+    /* 页面容器 */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* 浮动按钮 */
+    .float-btn {
+      position: fixed;
+      bottom: 70px;
+      right: 15px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: #007aff;
+      color: #fff;
+      text-align: center;
+      line-height: 50px;
+      font-size: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+    }
+
+    /* 详情页通用样式 */
+    .detail-page {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #fff;
+      z-index: 100;
+      overflow-y: auto;
+      padding-bottom: 60px;
+    }
+
+    .detail-page.active {
+      display: block;
+    }
+
+    .detail-content {
+      padding: 15px;
+    }
+
+    .detail-subtitle {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 20px 0 10px;
+    }
+
+    .form-item {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      font-size: 14px;
+      margin-bottom: 8px;
+      display: block;
+      color: #333;
+    }
+
+    .form-required {
+      color: #ff3b30;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .form-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #007aff;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    .task-detail-desc {
+      line-height: 1.8;
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .record-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #f5f5f5;
+    }
+
+    .record-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .record-time {
+      font-size: 12px;
+      color: #999;
+    }
+
+    /* 同学认证页面样式（精准还原） */
+    .auth-step {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px 0;
+      position: relative;
+    }
+
+    .auth-step::after {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: #eee;
+      z-index: 1;
+    }
+
+    .step-item {
+      font-size: 14px;
+      color: #999;
+      z-index: 2;
+      background-color: #fff;
+      padding: 0 10px;
+    }
+
+    .step-item.active {
+      color: #007aff;
+      font-weight: 600;
+    }
+
+    .upload-box {
+      border: 1px dashed #ddd;
+      border-radius: 4px;
+      padding: 40px 0;
+      text-align: center;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .upload-icon {
+      font-size: 24px;
+      color: #999;
+      margin-bottom: 8px;
+    }
+
+    .upload-text {
+      font-size: 14px;
+      color: #999;
+    }
+
+    .upload-tips {
+      font-size: 12px;
+      color: #999;
+      margin-bottom: 20px;
+    }
+
+    /* 成长护照页面样式（精准还原） */
+    .growth-overview {
+      background: linear-gradient(135deg, #007aff 0%, #58a5ff 100%);
+      color: #fff;
+      border-radius: 8px;
+      padding: 20px 15px;
+      margin-bottom: 20px;
+    }
+
+    .overview-title {
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .overview-stats {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+    }
+
+    .overview-stat-item {
+      flex: 1;
+    }
+
+    .overview-value {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .overview-label {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .proficiency-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 25px 0 15px;
+    }
+
+    .proficiency-item {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+    }
+
+    .proficiency-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .proficiency-name {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .proficiency-level {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background-color: #e1f0ff;
+      color: #007aff;
+    }
+
+    .proficiency-desc {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background-color: #f0f0f0;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: #007aff;
+      border-radius: 3px;
+    }
+
+    .skill-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 25px 0 15px;
+    }
+
+    .skill-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      background-color: #e1f0ff;
+      color: #007aff;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 13px;
+    }
+
+    /* 新增：证书展示模块样式 */
+    .cert-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 25px 0 15px;
+    }
+
+    .cert-card-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .cert-card {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 20px 15px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e1f0ff;
+    }
+
+    .cert-icon {
+      font-size: 36px;
+      color: #007aff;
+      margin-bottom: 10px;
+    }
+
+    .cert-name {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .cert-level {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .cert-time {
+      font-size: 11px;
+      color: #999;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航（已移除预览和代码按钮） -->
+  <div class="header">
+    <div class="header-back" id="globalBack">←</div>
+    <h1 class="header-title" id="pageTitle">校能圈</h1>
+    <div class="header-actions">
+      <!-- 已删除预览和代码按钮 -->
+    </div>
+  </div>
+
+  <!-- 主内容区 -->
+  <div class="main">
+    <!-- 首页 -->
+    <div class="page active" id="home-page">
+      <div class="banner">
+        <div class="banner-title">聚焦中长期兼职</div>
+        <div class="banner-desc">家长/店铺发布任务，学生接单做兼职</div>
+      </div>
+
+      <div class="func-grid">
+        <div class="func-item" onclick="switchPage('long-term-page')">
+          <div class="func-icon">📌</div>
+          <div class="func-text">中长期兼职</div>
+        </div>
+        <div class="func-item" onclick="switchPage('store-page')">
+          <div class="func-icon">🏪</div>
+          <div class="func-text">店面招聘</div>
+        </div>
+        <div class="func-item" onclick="switchPage('mine-page')">
+          <div class="func-icon">👤</div>
+          <div class="func-text">我的</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">最新任务</h2>
+      <div class="task-list">
+        <div class="task-item" onclick="openTaskDetail('周末小学数学家教（长期）', '每周六、日各2小时·线下上门·要求耐心负责<br><br>具体要求：<br>1. 数学成绩优异，有家教经验优先<br>2. 善于沟通，能调动孩子学习积极性<br>3. 自备教学资料，制定学习计划<br><br>薪资结算：每次授课结束后结算，每月底额外奖励100元全勤奖')">
+          <div class="task-title">周末小学数学家教（长期）</div>
+          <div class="task-desc">每周六、日各2小时·线下上门·要求耐心负责</div>
+          <span class="task-price">¥100/次</span>
+          <span class="task-tag">家长发布</span>
+        </div>
+        <div class="task-item" onclick="openTaskDetail('奶茶店晚班店员（长期兼职）', '工作日18:00-22:00·校内商圈·时薪20元<br><br>具体要求：<br>1. 年满18周岁，身体健康<br>2. 能吃苦耐劳，有服务意识<br>3. 会基础饮品制作优先<br><br>薪资结算：月结，每月10号发薪，有业绩提成')">
+          <div class="task-title">奶茶店晚班店员（长期兼职）</div>
+          <div class="task-desc">工作日18:00-22:00·校内商圈·时薪20元</div>
+          <span class="task-price">¥20/小时</span>
+          <span class="task-tag">店铺发布</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中长期兼职页 -->
+    <div class="page" id="long-term-page">
+      <h2 class="section-title">中长期兼职</h2>
+      <div class="task-list">
+        <div class="task-item" onclick="openTaskDetail('初一全科辅导（每周3次）', '时间：周一、三、五18:30-20:30<br>地点：XX小区（离学校步行15分钟）<br>要求：有家教经验，成绩优异<br><br>辅导科目：数学、英语、语文<br>学生情况：初一学生，基础中等，需查漏补缺<br>薪资：120元/次，长期合作可涨薪')">
+          <div class="task-title">初一全科辅导（每周3次）</div>
+          <div class="task-desc">时间：周一、三、五18:30-20:30<br>地点：XX小区（离学校步行15分钟）<br>要求：有家教经验，成绩优异</div>
+          <span class="task-price">¥120/次</span>
+          <button class="task-btn" onclick="openOrderPage(event)">我要接单</button>
+        </div>
+        <div class="task-item" onclick="openTaskDetail('小学生作业辅导（每天晚上）', '时间：周一至周五18:00-20:00<br>地点：XX花园<br>要求：细心负责，长期稳定<br><br>辅导内容：小学三年级全科作业辅导<br>学生情况：女孩，性格内向，需要耐心引导<br>薪资：80元/次，包晚餐')">
+          <div class="task-title">小学生作业辅导（每天晚上）</div>
+          <div class="task-desc">时间：周一至周五18:00-20:00<br>地点：XX花园<br>要求：细心负责，长期稳定</div>
+          <span class="task-price">¥80/次</span>
+          <button class="task-btn" onclick="openOrderPage(event)">我要接单</button>
+        </div>
+        <div class="task-item" onclick="openTaskDetail('周末托管班助教', '时间：周六、周日9:00-17:00（中间有休息）<br>地点：XX教育机构<br>内容：看护学生、辅导作业、简单活动组织<br><br>要求：<br>1. 有教师资格证优先<br>2. 擅长组织儿童活动<br>3. 周末全天可到岗<br>薪资：100元/天，有加班费')">
+          <div class="task-title">周末托管班助教</div>
+          <div class="task-desc">时间：周六、周日9:00-17:00（中间有休息）<br>地点：XX教育机构<br>内容：看护学生、辅导作业、简单活动组织</div>
+          <span class="task-price">¥100/天</span>
+          <button class="task-btn" onclick="openOrderPage(event)">我要接单</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 店面招聘页 -->
+    <div class="page" id="store-page">
+      <h2 class="section-title">店面招聘</h2>
+      <div class="task-list">
+        <div class="task-item" onclick="openTaskDetail('奶茶店店员（长期兼职）', '时间：工作日17:00-21:00，周末可排班<br>地点：学校北门XX奶茶店<br>内容：收银、制作简单饮品、打扫卫生<br><br>福利待遇：<br>1. 时薪20元，加班1.5倍工资<br>2. 工作满3个月可转正<br>3. 包工作餐，有饮品福利')">
+          <div class="task-title">奶茶店店员（长期兼职）</div>
+          <div class="task-desc">时间：工作日17:00-21:00，周末可排班<br>地点：学校北门XX奶茶店<br>内容：收银、制作简单饮品、打扫卫生</div>
+          <span class="task-price">¥20/小时</span>
+          <button class="task-btn" onclick="openOrderPage(event)">我要接单</button>
+        </div>
+        <div class="task-item" onclick="openTaskDetail('快餐店服务员', '时间：周末11:00-14:00，17:00-20:00<br>地点：XX快餐店<br>内容：点餐协助、送餐、收拾餐桌<br><br>福利待遇：<br>1. 时薪18元，法定节假日3倍工资<br>2. 包工作餐<br>3. 表现优秀可晋升店长助理')">
+          <div class="task-title">快餐店服务员</div>
+          <div class="task-desc">时间：周末11:00-14:00，17:00-20:00<br>地点：XX快餐店<br>内容：点餐协助、送餐、收拾餐桌</div>
+          <span class="task-price">¥18/小时</span>
+          <button class="task-btn" onclick="openOrderPage(event)">我要接单</button>
+        </div>
+        <div class="task-item" onclick="openTaskDetail('服装店导购兼职', '时间：周末13:00-21:00（排班制）<br>地点：XX商场XX服装店<br>内容：接待顾客、整理货品、简单收银<br><br>福利待遇：<br>1. 时薪18元+销售额提成（1%-3%）<br>2. 员工购享8折优惠<br>3. 每月团建活动')">
+          <div class="task-title">服装店导购兼职</div>
+          <div class="task-desc">时间：周末13:00-21:00（排班制）<br>地点：XX商场XX服装店<br>内容：接待顾客、整理货品、简单收银</div>
+          <span class="task-price">时薪¥18+提成</span>
+          <button class="task-btn" onclick="openOrderPage(event)">我要接单</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 我的页面 -->
+    <div class="page" id="mine-page">
+      <div class="user-card" onclick="openLoginPage()">
+        <div class="avatar">U</div>
+        <div class="user-info">
+          <div class="user-name">未登录</div>
+          <div class="user-desc">登录后可查看任务记录和消息</div>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <div class="menu-group-title">账户与认证</div>
+        <div class="menu-item" onclick="openAuthPage()">
+          同学认证
+          <span class="menu-arrow">→</span>
+        </div>
+        <div class="menu-item" onclick="openSafePage()">
+          账号与安全
+          <span class="menu-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <div class="menu-group-title">任务管理</div>
+        <div class="menu-item" onclick="openMyTaskPage()">
+          我接的任务
+          <span class="menu-arrow">→</span>
+        </div>
+        <div class="menu-item" onclick="openPublishPage()">
+          我发布的任务
+          <span class="menu-arrow">→</span>
+        </div>
+        <div class="menu-item" onclick="openMessagePage()">
+          消息中心
+          <span class="menu-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <div class="menu-group-title">成长与证书</div>
+        <div class="menu-item" onclick="openGrowthPage()">
+          成长护照&证书
+          <span class="menu-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <div class="menu-group-title">更多</div>
+        <div class="menu-item" onclick="openHelpPage()">
+          帮助与反馈
+          <span class="menu-arrow">→</span>
+        </div>
+        <div class="menu-item" onclick="openAboutPage()">
+          关于校能圈
+          <span class="menu-arrow">→</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 任务详情页 -->
+  <div class="detail-page" id="task-detail-page">
+    <div class="header">
+      <div class="header-back" onclick="closeAllDetail()">←</div>
+      <h1 class="header-title">任务详情</h1>
+      <div class="header-actions"></div>
+    </div>
+    <div class="detail-content">
+      <h2 class="section-title" id="taskDetailTitle"></h2>
+      <div class="task-detail-desc" id="taskDetailContent"></div>
+      <button class="task-btn" style="float: none; display: block; width: 100%; padding: 10px;" onclick="openOrderPage(event)">立即接单</button>
+    </div>
+  </div>
+
+  <!-- 登录页面 -->
+  <div class="detail-page" id="login-page">
+    <div class="header">
+      <div class="header-back" onclick="closeAllDetail()">←</div>
+      <h1 class="header-title">用户登录</h1>
+      <div class="header-actions"></div>
+    </div>
+    <div class="detail-content">
+      <div class="form-item">
+        <label class="form-label">手机号</label>
+        <input type="tel" class="form-input" placeholder="请输入手机号">
+      </div>
+      <div class="form-item">
+        <label class="form-label">验证码</label>
+        <input type="text" class="form-input" placeholder="请输入6位验证码">
+      </div>
+      <button class="form-btn">获取验证码</button>
+      <button class="form-btn" style="margin-top: 10px;">登录</button>
+      <p style="text-align: center; margin-top: 20px; font-size: 12px; color: #999;">未注册用户将自动创建账号</p>
+    </div>
+  </div>
+
+  <!-- 同学认证页（精准还原视觉效果） -->
+  <div class="detail-page" id="auth-page">
+    <div class="header">
+      <div class="header-back" onclick="closeAllDetail()">←</div>
+      <h1 class="header-title">同学认证</h1>
+      <div class="header-actions"></div>
+    </div>
+    <div class="detail-content">
+      <div class="auth-step">
+        <div class="step-item active">上传凭证</div>
+        <div class="step-item">填写信息</div>
+        <div class="step-item">审核通过</div>
+      </div>
+
+      <div class="form-item">
+        <label class="form-label">上传学生证/校园卡<span class="form-required">*</span></label>
+        <div class="upload-box" onclick="document.getElementById('file-upload').click()">
+          <div class="upload-icon">📷</div>
+          <div class="upload-text">点击上传图片</div>
+        </div>
+        <input type="file" id="file-upload" accept="image/*" style="display: none;">
+        <div class="upload-tips">请上传清晰的学生证/校园卡照片，确保信息可见</div>
+      </div>
+
+      <div class="form-item">
+        <label class="form-label">真实姓名<span class="form-required">*</span></label>
+        <input type="text" class="form-input" placeholder="请输入真实姓名">
+      </div>
+
+      <div class="form-item">
+        <label class="form-label">学号<span class="form-required">*</span></label>
+        <input type="text" class="form-input" placeholder="请输入学号">
+      </div>
+
+      <div class="form-item">
+        <label class="form-label">学校名称<span class="form-required">*</span></label>
+        <input type="text" class="form-input" placeholder="请输入学校名称">
+      </div>
+
+      <button class="form-btn">提交审核</button>
+    </div>
+  </div>
+
+  <!-- 账号安全页 -->
+  <div class="detail-page" id="safe-page">
+    <div class="header">
+      <div class="header-back" onclick="closeAllDetail()">←</div>
+      <h1 class="header-title">账号与安全</h1>
+      <div class="header-actions"></div>
+    </div>
+    <div class="detail-content">
+      <div class="menu-group" style="margin: 0;">
+        <div class="menu-item">
+          修改密码
+          <span class="menu-arrow">→</span>
+        </div>
+        <div class="menu-item">
+          绑定微信
+          <span class="menu-arrow">→</span>
+        </div>
+        <div class="menu-item">
+          绑定支付宝
+          <span class="menu-arrow">→</span>
+        </div>
+        <div class="menu-item">
+          注销账号
+          <span class="menu-arrow">→</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 我接的任务页 -->
+  <div class="detail-page" id="my-task-page">
+    <div class="header">
+      <div class="header-back" onclick="closeAllDetail()">←</div>
+      <h1 class="header-title">我接的任务</h1>
+      <div class="header-actions"></div>
+    </div>
+    <div class="detail-content">
+      <div style="text-align: center; padding: 40px 0; color: #999;">
+        <div style="font-size: 40px; margin-bottom: 10px;">📭</div>
+        <p>您还没有接任何任务，快去首页看看吧</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 我发布的任务页 -->
+  <div class="detail-page" id="publish-page">
+    <div class="header">
+      <div class="header-back" onclick="closeAllDetail()">←</div>
+      <h1 class="header-title">我发布的任务</h1>
+      <div class="header-actions"></div>
+    </div>
+    <div class="detail-content">
+      <div style="text-align: center; padding: 40px 0; color: #999;">
+        <div style="font-size: 40px; margin-bottom: 10px;">📝</div>
+        <p>您还没有发布任何任务</p>
+        <button class="form-btn" style="width: 60%; margin-top: 20px;" onclick="openNewPublishPage(event)">发布新任务</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 发布新任务表单页 -->
+  <div class="detail-page" id="new-publish-page">
+    <div class="header">
+      <div class="header-back" onclick="closeAllDetail()">←</div>
+      <h1 class="header-title">发布新任务</h1>
+      <div class="header-actions"></div>
+    </div>
+    <div class="detail-content">
+      <div class="form-item">
+        <label class="form-label">任务标题</label>
+        <input type="text" class="form-input" placeholder="请输入任务标题（如：小学数学家教）">
+      </div>
+      <div class="form-item">
+        <label class="form-label">任务类型</label>
+        <select class="form-input">
+          <option value="">请选择任务类型</option>
+          <option value="tutoring">家教辅导</option>
+          <option value="store">店面兼职</option>
+          <option value="event">活动执行</option>
+          <option value="other">其他</option>
+        </select>
+      </div>
+      <div class="form-item">
+        <label class="form-label">任务描述</label>
+        <textarea class="form-input" rows="5" placeholder="请详细描述任务内容、要求、工作时间等"></textarea>
+      </div>
+      <div class="form-item">
+        <label class="form-label">薪资待遇</label>
+        <input type="text" class="form-input" placeholder="请输入薪资（如：100元/次、20元/小时）">
+      </div>
+      <div class="form-item">
+        <label class="form-label">工作地点</label>
+        <input type="text" class="form-input" placeholder="请输入具体工作地点">
+      </div>
+      <div class="form-item">
+        <label class="form-label">联系人电话</label>
+        <input type="tel" class="form-input" placeholder="请输入联系电话">
+      </div>
+      <button class="form-btn">发布任务</button>
+    </div>
+  </div>
+
+  <!-- 消息中心页 -->
+  <div class="detail-page" id="message-page">
+    <div class="header">
+      <div class="header-back" onclick="closeAllDetail()">←</div>
+      <h1 class="header-title">消息中心</h1>
+      <div class="header-actions"></div>
+    </div>
+    <div class="detail-content">
+      <div class="record-item">
+        <div class="record-title">系统通知：您的认证已通过</div>
+        <div class="record-time">2025-12-01 10:30</div>
+      </div>
+      <div class="record-item">
+        <div class="record-title">家长：周末家教可以提前开始吗？</div>
+        <div class="record-time">2025-11-28 16:45</div>
+      </div>
+      <div class="record-item">
+        <div class="record-title">店铺招聘：奶茶店兼职面试邀请</div>
+        <div class="record-time">2025-11-25 09:15</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 成长护照页（精准还原+新增证书模块） -->
+  <div class="detail-page" id="growth-page">
+    <div class="header">
+      <div class="header-back" onclick="closeAllDetail()">←</div>
+      <h1 class="header-title">成长护照</h1>
+      <div class="header-actions"></div>
+    </div>
+    <div class="detail-content">
+      <!-- 成长总览 -->
+      <div class="growth-overview">
+        <div class="overview-title">我的成长总览</div>
+        <div class="overview-stats">
+          <div class="overview-stat-item">
+            <div class="overview-value">72</div>
+            <div class="overview-label">累计工作时长(小时)</div>
+          </div>
+          <div class="overview-stat-item">
+            <div class="overview-value">15</div>
+            <div class="overview-label">已完成任务</div>
+          </div>
+          <div class="overview-stat-item">
+            <div class="overview-value">96%</div>
+            <div class="overview-label">综合好评率</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 行业熟练度 -->
+      <div class="proficiency-title">行业熟练度</div>
+      <div class="proficiency-item">
+        <div class="proficiency-top">
+          <div class="proficiency-name">家教辅导</div>
+          <div class="proficiency-level">Lv.3 熟手</div>
+        </div>
+        <div class="proficiency-desc">累计 30 小时 / 下个等级还需 20 小时</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 60%;"></div>
+        </div>
+      </div>
+      <div class="proficiency-item">
+        <div class="proficiency-top">
+          <div class="proficiency-name">新媒体运营</div>
+          <div class="proficiency-level">Lv.2 进阶</div>
+        </div>
+        <div class="proficiency-desc">累计 22 小时 / 下个等级还需 8 小时</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 73%;"></div>
+        </div>
+      </div>
+      <div class="proficiency-item">
+        <div class="proficiency-top">
+          <div class="proficiency-name">活动执行</div>
+          <div class="proficiency-level">Lv.1 入门</div>
+        </div>
+        <div class="proficiency-desc">累计 10 小时 / 下个等级还需 10 小时</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 50%;"></div>
+        </div>
+      </div>
+
+      <!-- 技能积累 -->
+      <div class="skill-title">技能积累</div>
+      <div class="skill-tag-list">
+        <div class="skill-tag">沟通表达 Lv.3</div>
+        <div class="skill-tag">文案写作 Lv.2</div>
+        <div class="skill-tag">活动策划 Lv.2</div>
+        <div class="skill-tag">社群运营 Lv.1</div>
+        <div class="skill-tag">视频剪辑 Lv.1</div>
+        <div class="skill-tag">PPT制作 Lv.2</div>
+      </div>
+
+      <!-- 新增：证书展示模块 -->
+      <div class="cert-title">已获证书</div>
+      <div class="cert-card-list">
+        <div class="cert-card">
+          <div class="cert-icon">🎓</div>
+          <div class="cert-name">家教辅导证书</div>
+          <div class="cert-level">Lv.3 熟手认证</div>
+          <div class="cert-time">2025-10-20 获取</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">📱</div>
+          <div class="cert-name">新媒体运营证书</div>
+          <div class="cert-level">Lv.2 进阶认证</div>
+          <div class="cert-time">2025-09-15 获取</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">📋</div>
+          <div class="cert-name">活动执行证书</div>
+          <div class="cert-level">Lv.1 入门认证</div>
+          <div class="cert-time">2025-08-05 获取</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">⭐</div>
+          <div class="cert-name">优秀兼职达人</div>
+          <div class="cert-level">综合能力认证</div>
+          <div class="cert-time">2025-11-01 获取</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 帮助与反馈页 -->
+  <div class="detail-page" id="help-page">
+    <div class="header">
+      <div class="header-back" onclick="closeAllDetail()">←</div>
+      <h1 class="header-title">帮助与反馈</h1>
+      <div class="header-actions"></div>
+    </div>
+    <div class="detail-content">
+      <div class="menu-group" style="margin: 0;">
+        <div class="menu-item">
+          常见问题
+          <span class="menu-arrow">→</span>
+        </div>
+        <div class="menu-item">
+          联系客服
+          <span class="menu-arrow">→</span>
+        </div>
+        <div class="menu-item">
+          意见反馈
+          <span class="menu-arrow">→</span>
+        </div>
+      </div>
+      
+      <div class="form-item" style="margin-top: 30px;">
+        <label class="form-label">问题反馈</label>
+        <textarea class="form-input" rows="5" placeholder="请详细描述您遇到的问题"></textarea>
+      </div>
+      <button class="form-btn">提交反馈</button>
+    </div>
+  </div>
+
+  <!-- 关于校能圈页 -->
+  <div class="detail-page" id="about-page">
+    <div class="header">
+      <div class="header-back" onclick="closeAllDetail()">←</div>
+      <h1 class="header-title">关于校能圈</h1>
+      <div class="header-actions"></div>
+    </div>
+    <div class="detail-content">
+      <div style="padding: 20px 0; line-height: 1.8;">
+        <p>校能圈 v1.0.0</p>
+        <p style="margin-top: 10px;">专注于为大学生提供靠谱的中长期兼职机会</p>
+        <p style="margin-top: 10px;">客服电话：400-123-4567</p>
+        <p style="margin-top: 10px;">邮箱：service@xiaonengquan.com</p>
+        <p style="margin-top: 20px; font-size: 12px; color: #999;">© 2025 校能圈 版权所有</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 接单确认页 -->
+  <div class="detail-page" id="order-page">
+    <div class="header">
+      <div class="header-back" onclick="closeAllDetail()">←</div>
+      <h1 class="header-title">接单确认</h1>
+      <div class="header-actions"></div>
+    </div>
+    <div class="detail-content">
+      <h3 class="detail-subtitle">请确认接单信息</h3>
+      <div class="form-item">
+        <label class="form-label">联系电话</label>
+        <input type="tel" class="form-input" placeholder="请输入您的联系电话">
+      </div>
+      <div class="form-item">
+        <label class="form-label">可开始时间</label>
+        <input type="date" class="form-input">
+      </div>
+      <div class="form-item">
+        <label class="form-label">自我介绍</label>
+        <textarea class="form-input" rows="3" placeholder="简单介绍您的优势和经验"></textarea>
+      </div>
+      <button class="form-btn">确认接单</button>
+    </div>
+  </div>
+
+  <!-- 浮动按钮 -->
+  <div class="float-btn" onclick="openNewPublishPage(event)">+</div>
+
+  <!-- 底部导航 -->
+  <div class="tab-bar">
+    <div class="tab-item active" onclick="switchPage('home-page')">
+      <div class="tab-icon">🏠</div>
+      <div>首页</div>
+    </div>
+    <div class="tab-item" onclick="switchPage('long-term-page')">
+      <div class="tab-icon">📌</div>
+      <div>中长期兼职</div>
+    </div>
+    <div class="tab-item" onclick="switchPage('store-page')">
+      <div class="tab-icon">🏪</div>
+      <div>店面招聘</div>
+    </div>
+    <div class="tab-item" onclick="switchPage('mine-page')">
+      <div class="tab-icon">👤</div>
+      <div>我的</div>
+    </div>
+  </div>
+
+  <script>
+    // 页面切换核心函数
+    function switchPage(pageId) {
+      closeAllDetail();
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+      document.getElementById(pageId).classList.add('active');
+      document.querySelectorAll('.tab-item').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      event.currentTarget.classList.add('active');
+      const titleMap = {
+        'home-page': '校能圈',
+        'long-term-page': '中长期兼职',
+        'store-page': '店面招聘',
+        'mine-page': '我的'
+      };
+      document.getElementById('pageTitle').textContent = titleMap[pageId];
+    }
+
+    // 关闭所有详情页
+    function closeAllDetail() {
+      document.querySelectorAll('.detail-page').forEach(page => {
+        page.classList.remove('active');
+      });
+    }
+
+    // 任务详情页
+    function openTaskDetail(title, content) {
+      closeAllDetail();
+      document.getElementById('taskDetailTitle').textContent = title;
+      document.getElementById('taskDetailContent').innerHTML = content;
+      document.getElementById('task-detail-page').classList.add('active');
+    }
+
+    // 各功能页面打开函数
+    function openLoginPage() { closeAllDetail(); document.getElementById('login-page').classList.add('active'); }
+    function openAuthPage() { closeAllDetail(); document.getElementById('auth-page').classList.add('active'); }
+    function openSafePage() { closeAllDetail(); document.getElementById('safe-page').classList.add('active'); }
+    function openMyTaskPage() { closeAllDetail(); document.getElementById('my-task-page').classList.add('active'); }
+    function openPublishPage() { closeAllDetail(); document.getElementById('publish-page').classList.add('active'); }
+    function openMessagePage() { closeAllDetail(); document.getElementById('message-page').classList.add('active'); }
+    function openGrowthPage() { closeAllDetail(); document.getElementById('growth-page').classList.add('active'); }
+    function openHelpPage() { closeAllDetail(); document.getElementById('help-page').classList.add('active'); }
+    function openAboutPage() { closeAllDetail(); document.getElementById('about-page').classList.add('active'); }
+    function openOrderPage(e) { 
+      e.stopPropagation(); 
+      closeAllDetail(); 
+      document.getElementById('order-page').classList.add('active'); 
+    }
+    function openNewPublishPage(e) {
+      e.stopPropagation();
+      closeAllDetail();
+      document.getElementById('new-publish-page').classList.add('active');
+    }
+
+    // 全局返回按钮事件
+    document.getElementById('globalBack').addEventListener('click', function() {
+      const activeDetail = document.querySelector('.detail-page.active');
+      if (activeDetail) {
+        closeAllDetail();
+      } else {
+        switchPage('home-page');
+        document.querySelectorAll('.tab-item')[0].classList.add('active');
+      }
+    });
+  </script>
+</body>
+</html>
